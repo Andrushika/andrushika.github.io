@@ -215,6 +215,8 @@
     li { padding-left: 0.18rem; }
     li::marker { color: var(--muted); font-size: 0.8em; }
     li + li { margin-top: 0.25rem; }
+    .award-name { color: var(--ink); font-weight: 500; }
+    .award-event { color: inherit; font-weight: inherit; }
     .entry + .entry, :is(.projects, .awards) p + p {
       margin-top: 1rem;
       padding-top: 1rem;
@@ -373,8 +375,8 @@
     <section class="awards">
       <div class="section-heading"><h2>Awards</h2></div>
       <p class="dated"><span><a href="https://taione.org/fellowship/about">TAIONE Fellowship</a>, Apache Airflow Track</span> <span class="date">2026</span></p>
-      <p class="dated"><span>2nd Place &amp; Most Popular Award, <a href="https://www.youtube.com/watch?v=cE1NRp5JCL8">NTHU IoSRC Project Competition</a></span> <span class="date">2024</span></p>
-      <p class="dated">Academic Excellence Award, NCKU <span class="date">Fall 2022, Spring 2023</span></p>
+      <p class="dated"><span><span class="award-name">2nd Place &amp; Most Popular Award</span>, <a class="award-event" href="https://www.youtube.com/watch?v=cE1NRp5JCL8">NTHU IoSRC Project Competition</a></span> <span class="date">2024</span></p>
+      <p class="dated"><span><span class="award-name">Academic Excellence Award</span>, NCKU</span> <span class="date">Fall 2022, Spring 2023</span></p>
     </section>
   </main>
 
