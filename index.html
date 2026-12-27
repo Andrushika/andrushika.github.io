@@ -36,10 +36,9 @@
     }
   </script>
 
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400..800&amp;display=swap"
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;display=swap"
         media="print" onload="this.media='all'">
   <script>
     try {
@@ -51,42 +50,58 @@
     :root {
       color-scheme: light dark;
       --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
-      --paper: light-dark(#fcfbf8, #121313);
-      --ink: light-dark(#191918, #f6f5ef);
-      --body: light-dark(#50504d, #c4c4be);
-      --muted: light-dark(#64645f, #b4b5ae);
-      --underline: light-dark(rgba(25, 25, 24, 0.22), rgba(244, 243, 237, 0.24));
-      --accent: light-dark(#b43519, #ff886b);
-      --rule: light-dark(#aaa9a1, #5c5d58);
-      --hairline: light-dark(#deded7, #323431);
-      --wash: light-dark(#f4f3ee, #1c1e1c);
+      --paper: light-dark(#fbfaf6, #0f1012);
+      --ink: light-dark(#181817, #f4f3ee);
+      --body: light-dark(#4b4b46, #b2b3ac);
+      --muted: light-dark(#84847c, #787972);
+      --accent: light-dark(#b5485d, #e598a6);
+      --underline: light-dark(rgba(24,24,23,0.22), rgba(244,243,238,0.24));
+      --rule: light-dark(rgba(24,24,23,0.15), rgba(244,243,238,0.14));
+      --hairline: light-dark(rgba(24,24,23,0.08), rgba(244,243,238,0.08));
     }
     :root[data-theme="dark"] { color-scheme: dark; }
     :root[data-theme="light"] { color-scheme: light; }
 
     * { box-sizing: border-box; }
     body {
-      width: min(100% - 3rem, 49rem);
-      margin: auto;
-      padding: 1.3rem 0 4.5rem;
+      margin: 0;
+      padding: 1.1rem 0 4.5rem;
       background: var(--paper);
       color: var(--body);
-      font: 400 1rem/1.68 Inter, system-ui, sans-serif;
+      font: 400 0.95rem/1.7 Inter, system-ui, sans-serif;
+      letter-spacing: 0;
       -webkit-font-smoothing: antialiased;
     }
-    h1, h2, h3, p, ul { margin: 0; }
-    h1, h2, h3, strong { color: var(--ink); }
-    p, li { text-wrap: pretty; }
-    a {
-      color: var(--ink);
-      font-weight: 500;
-      text-decoration: none;
+    #sakura-bg, body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      width: 100%;
+      height: 100%;
     }
+    body::before {
+      content: "";
+      opacity: 0.035;
+      background: url("data:image/svg+xml,%3Csvg width='240' height='240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    header, main {
+      position: relative;
+      z-index: 1;
+      width: min(100% - 3rem, 45rem);
+      margin: auto;
+    }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1, h2, h3, strong, a { color: var(--ink); }
+    strong, .title a { font-weight: 600; }
+    p, li { text-wrap: pretty; }
+    .nowrap, main section:first-child a { white-space: nowrap; }
+    a { font-weight: 500; text-decoration: none; }
     .contact a, main a {
       padding-bottom: 1px;
       border-bottom: 1px solid var(--underline);
     }
-    a:hover, a:focus-visible { border-bottom-color: var(--ink); }
+    a:is(:hover, :focus-visible) { color: var(--accent); border-bottom-color: var(--accent); }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     ::selection { color: var(--paper); background: var(--accent); }
 
@@ -135,139 +150,120 @@
 
     .identity {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
-      gap: 0 1.3rem;
-      padding: 2rem 0 0.2rem;
+      gap: 0.95rem 1rem;
+      padding-top: 1.6rem;
     }
     .identity img {
       grid-column: 2;
       grid-row: 1 / 3;
-      width: clamp(7.5rem, 18vw, 9.75rem);
-      height: clamp(7.5rem, 18vw, 9.75rem);
+      width: clamp(7.5rem, 17vw, 8.5rem);
+      height: clamp(7.5rem, 17vw, 8.5rem);
+      border: 1px solid var(--hairline);
+      border-radius: 50%;
       object-fit: cover;
       object-position: 50% 38%;
-      border-radius: 50%;
     }
     h1 {
-      margin-left: -0.055em;
-      font-size: clamp(3rem, 8.2vw, 4.8rem);
-      font-weight: 800;
-      line-height: 0.98;
-      letter-spacing: -0.065em;
+      margin-left: -0.045em;
+      font-size: clamp(2.2rem, 6.8vw, 3.45rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.045em;
     }
-    h1 .given { display: block; }
-    h1 .nickname {
-      font-size: 0.73em;
-      font-weight: 500;
-      letter-spacing: -0.065em;
-      color: var(--muted);
-    }
+    .line-mask { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+    .line-inner { display: block; }
+    .nickname { font-size: 0.68em; font-weight: 400; color: var(--muted); letter-spacing: -0.03em; }
     .contact {
       flex-wrap: wrap;
-      column-gap: 1.5rem;
-      margin-top: 1.25rem;
-      font-size: 0.875rem;
+      gap: 0.15rem 1.4rem;
       color: var(--muted);
+      font-size: 0.84rem;
     }
+    .contact a:not(:hover, :focus-visible) { color: inherit; }
 
-    /* Section labels and entries */
-    section { margin-top: 2.75rem; }
-    .section-heading {
+    section { margin-top: 2.2rem; }
+    h2 {
       display: flex;
       align-items: center;
-      gap: 0.95rem;
-      margin-bottom: 1rem;
-      font: 500 0.81rem/1.45 var(--mono);
+      gap: 0.7rem;
+      margin-bottom: 0.85rem;
+      font: 500 0.74rem/1.4 var(--mono);
       text-transform: uppercase;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.14em;
     }
-    .section-heading::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--rule);
-    }
-    h2 { font: inherit; letter-spacing: inherit; }
-    h3 {
-      font-size: 1.09rem;
-      font-weight: 650;
-      letter-spacing: -0.035em;
-      line-height: 1.4;
-      text-wrap: pretty;
-    }
-    h3 + p, .dated + p:not(.dated), .role + p { margin-top: 0.2rem; }
-    .role { color: var(--muted); font-weight: 500; font-size: 0.95rem; }
-    .dated {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.2rem 1.3rem;
-    }
-    .date {
-      flex: none;
-      color: var(--muted);
-      font: 400 0.81rem/1.6 var(--mono);
-      letter-spacing: -0.025em;
-    }
-    .nowrap { white-space: nowrap; }
-    ul { padding-left: 1.2rem; margin-top: 0.55rem; }
-    li { padding-left: 0.18rem; }
-    li::marker { color: var(--muted); font-size: 0.8em; }
-    li + li { margin-top: 0.25rem; }
-    .award-name { color: var(--ink); font-weight: 500; }
-    .award-event { color: inherit; font-weight: inherit; }
-    .entry + .entry, :is(.projects, .awards) p + p {
-      margin-top: 1rem;
-      padding-top: 1rem;
+    h2::before, h2::after { content: ""; }
+    h2::before { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    h2::after { flex: 1; height: 1px; background: var(--rule); transform-origin: left; }
+    .entry + .entry {
+      margin-top: 0.9rem;
+      padding-top: 0.9rem;
       border-top: 1px solid var(--hairline);
     }
-    :is(.projects, .awards) p + p { margin-top: 0.72rem; padding-top: 0.72rem; }
-    @media (hover: hover) {
-      :is(.entry, .projects > p, .awards > p):hover .date { color: var(--ink); }
-      .tools :is(button, a):hover { background: var(--wash); }
+    .title {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: -0.015em;
     }
-    @keyframes enter {
-      from { transform: translateY(8px); opacity: .76; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      header, main > section {
-        animation: enter 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
-      }
-      main > section:nth-child(1) { animation-delay: 45ms; }
-      main > section:nth-child(2) { animation-delay: 90ms; }
-      main > section:nth-child(3) { animation-delay: 135ms; }
-      main > section:nth-child(4) { animation-delay: 180ms; }
-      main > section:nth-child(5) { animation-delay: 225ms; }
-      main > section:nth-child(6) { animation-delay: 270ms; }
-      main > section:nth-child(7) { animation-delay: 315ms; }
-      .contact a, main a { transition: border-bottom-color 220ms ease; }
-      .tools a, .tools button { transition: color 220ms ease, background-color 220ms ease; }
-      .date { transition: color 220ms ease; }
-    }
+    .dated { display: flex; justify-content: space-between; align-items: baseline; gap: 0.12rem 1.2rem; }
+    .date { flex: none; font: 400 0.78rem/1.6 var(--mono); }
+    .date, .role { color: var(--muted); }
+    .entry p { margin-top: 0.18rem; }
+    .entry:hover .date { color: var(--body); }
+    ul { margin-top: 0.4rem; padding-left: 1.15rem; }
+    li + li { margin-top: 0.22rem; }
+    li::marker { color: var(--muted); font-size: 0.8em; }
+
     @media (max-width: 42rem) {
-      body { width: calc(100% - 2.5rem); padding-top: 0.65rem; font-size: 0.96rem; }
-      .tools a, .tools button { width: 2.2rem; }
-      .tools button { margin-left: 0.45rem; }
-      .tools button::before { left: -0.22rem; }
-      .identity { gap: 1rem 0.5rem; padding-top: 1.5rem; }
-      h1 { font-size: clamp(1.85rem, 9.35vw, 3.75rem); }
+      body { padding: 0.6rem 0 3rem; }
+      header, main { width: calc(100% - 2.5rem); }
+      .tools button { margin-left: 0.5rem; }
+      .tools button::before { left: -0.25rem; }
+      .identity { padding-top: 1.35rem; column-gap: 0.5rem; }
+      h1 { font-size: clamp(1.55rem, 9.25vw, 3.15rem); }
       .identity img {
         grid-row: 1;
-        width: clamp(4.6rem, 21vw, 7rem);
-        height: clamp(4.6rem, 21vw, 7rem);
+        width: clamp(4.4rem, 21vw, 7rem);
+        height: clamp(4.4rem, 21vw, 7rem);
       }
-      .contact { grid-column: 1 / -1; margin-top: 0; font-size: 0.82rem; column-gap: 1rem; }
+      .contact { grid-column: 1 / -1; column-gap: 1rem; }
       .dated { flex-direction: column; }
-      .section-heading { font-size: 0.75rem; margin-bottom: 0.8rem; }
-      h3 { font-size: 1.025rem; }
-      section { margin-top: 2.1rem; }
-      .date { font-size: 0.76rem; }
+      .awards .dated { flex-flow: row wrap; }
+      section { margin-top: 2rem; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      a, .tools button, .date { transition: color 220ms ease, border-bottom-color 220ms ease; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+      @keyframes reveal { from { transform: translateY(105%); } to { transform: translateY(0); } }
+      @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes lift {
+        from { transform: translateY(8px); opacity: 0.76; }
+        to { transform: translateY(0); opacity: 1; }
+      }
+      :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+      .line-inner { animation: reveal 620ms var(--ease) backwards; }
+      .line-mask + .line-mask .line-inner { animation-delay: 85ms; }
+      .contact, .identity img { animation: lift 500ms var(--ease) 140ms backwards; }
+      section { --delay: 190ms; animation: lift 500ms var(--ease) var(--delay) backwards; }
+      section:nth-child(2) { --delay: 235ms; }
+      section:nth-child(3) { --delay: 280ms; }
+      section:nth-child(4) { --delay: 325ms; }
+      section:nth-child(5) { --delay: 370ms; }
+      section:nth-child(6) { --delay: 415ms; }
+      section:nth-child(7) { --delay: 460ms; }
+      h2::after { animation: draw 680ms var(--ease) var(--delay) backwards; }
+    }
+    @media (prefers-reduced-motion: reduce), (scripting: none), print {
+      #sakura-bg { display: none; }
     }
   </style>
 </head>
 <body>
+  <canvas id="sakura-bg" aria-hidden="true"></canvas>
   <header>
     <nav class="tools" aria-label="Contact shortcuts">
       <a href="https://github.com/Andrushika" aria-label="GitHub">
@@ -285,7 +281,10 @@
       </button>
     </nav>
     <div class="identity">
-      <h1><span class="given">Yu-Cheng</span> Chang <span class="nickname">(Andrew)</span></h1>
+      <h1>
+        <span class="line-mask"><span class="line-inner">Yu-Cheng</span></span>
+        <span class="line-mask"><span class="line-inner">Chang <span class="nickname">(Andrew)</span></span></span>
+      </h1>
       <img src="profile.jpg" alt="Yu-Cheng Chang (Andrew)">
       <div class="contact">
         <p>Email: <a href="mailto:andrew99154@gmail.com">andrew99154@gmail.com</a></p>
@@ -296,22 +295,22 @@
 
   <main>
     <section>
-      <div class="section-heading"><h2>About</h2></div>
+      <h2>About</h2>
       <p>Online I go by <strong>Andrushika</strong> (Andrew + Yorushika; yes, it's corny). Mostly hanging out in <a href="https://github.com/apache/airflow">Apache Airflow</a> and <a href="https://github.com/kubernetes-sigs/kueue">Kubernetes Kueue</a> these days.</p>
     </section>
 
     <section>
-      <div class="section-heading"><h2>Education</h2></div>
+      <h2>Education</h2>
       <div class="entry">
         <div class="dated">
-          <h3>National Cheng Kung University (NCKU)</h3>
+          <h3 class="title">National Cheng Kung University (NCKU)</h3>
           <span class="date">Jun 2026</span>
         </div>
         <p>B.S. in Computer Science and Information Engineering, <span class="nowrap">GPA: 4.11 / 4.30</span></p>
       </div>
       <div class="entry">
         <div class="dated">
-          <h3>Waseda University</h3>
+          <h3 class="title">Waseda University</h3>
           <span class="date">Sep 2025 – Mar 2026</span>
         </div>
         <p>Exchange Student, Computer Science and Communications Engineering, Tokyo</p>
@@ -319,14 +318,14 @@
     </section>
 
     <section>
-      <div class="section-heading"><h2>Publications</h2></div>
+      <h2>Publications</h2>
       <p><strong>Yu-Cheng Chang</strong> et al., “<a href="https://openreview.net/forum?id=fTSUnT3rGG">Digital Twin-Based Camera Configuration Analysis and Real-World Clinical Deployment of Markerless Multi-Camera Gait Analysis.</a>” Accepted, IEEE BHI, 2026.</p>
     </section>
 
     <section>
-      <div class="section-heading"><h2>Open Source</h2></div>
+      <h2>Open Source</h2>
       <div class="entry">
-        <h3>Apache Airflow</h3>
+        <h3 class="title">Apache Airflow</h3>
         <p><a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AAndrushika+is%3Amerged">110+ merged PRs</a> and <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AAndrushika+-author%3AAndrushika">100+ PR reviews</a>, top 1% contributor on <a href="https://insights.linuxfoundation.org/project/apache-airflow/contributors">LFX Insights</a>.</p>
         <ul>
           <li>Proposed and designed <a href="https://cwiki.apache.org/confluence/spaces/AIRFLOW/pages/467435913/AIP-131+A+testing+API+for+Dag+authors">AIP-131</a>, a database-free public testing API for Dag authors.</li>
@@ -334,16 +333,16 @@
         </ul>
       </div>
       <div class="entry">
-        <h3>Kubernetes Kueue</h3>
+        <h3 class="title">Kubernetes Kueue</h3>
         <p><a href="https://github.com/kubernetes-sigs/kueue/pulls?q=is%3Apr+author%3AAndrushika+is%3Amerged">8 merged PRs</a> on workload quota handling, queue metrics, and fuzz testing.</p>
       </div>
     </section>
 
     <section>
-      <div class="section-heading"><h2>Experience</h2></div>
+      <h2>Experience</h2>
       <div class="entry">
         <div class="dated">
-          <h3>National Cheng Kung University Hospital</h3>
+          <h3 class="title">National Cheng Kung University Hospital</h3>
           <span class="date">Feb 2024 – Present</span>
         </div>
         <p class="role">Project Software Engineer</p>
@@ -351,7 +350,7 @@
       </div>
       <div class="entry">
         <div class="dated">
-          <h3>National Institutes of Applied Research (NIAR),<br>National Center for AI Robotics</h3>
+          <h3 class="title">National Institutes of Applied Research (NIAR),<br>National Center for AI Robotics</h3>
           <span class="date">Apr 2026 – Jul 2026</span>
         </div>
         <p class="role">Student Research Assistant</p>
@@ -359,7 +358,7 @@
       </div>
       <div class="entry">
         <div class="dated">
-          <h3>National Cheng Kung University</h3>
+          <h3 class="title">National Cheng Kung University</h3>
           <span class="date">Sep 2024 – Jan 2025</span>
         </div>
         <p class="role">Teaching Assistant, Software Engineering and Design Patterns</p>
@@ -367,16 +366,40 @@
     </section>
 
     <section class="projects">
-      <div class="section-heading"><h2>Projects</h2></div>
-      <p><a href="https://github.com/Andrushika/light-container">light-container</a>: Rootless Linux container runtime in C (namespaces, overlay rootfs, <span class="nowrap">cgroups v2</span>, seccomp).</p>
-      <p><a href="https://bits.andrushika.com">Bits</a>: A collection of small web tools and browser extensions.</p>
+      <h2>Projects</h2>
+      <div class="entry">
+        <h3 class="title"><a href="https://github.com/Andrushika/light-container">light-container</a></h3>
+        <p>Rootless Linux container runtime in C (namespaces, overlay rootfs, <span class="nowrap">cgroups v2</span>, seccomp).</p>
+      </div>
+      <div class="entry">
+        <h3 class="title"><a href="https://bits.andrushika.com">Bits</a></h3>
+        <p>A collection of small web tools and browser extensions.</p>
+      </div>
     </section>
 
     <section class="awards">
-      <div class="section-heading"><h2>Awards</h2></div>
-      <p class="dated"><span><a href="https://taione.org/fellowship/about">TAIONE Fellowship</a>, Apache Airflow Track</span> <span class="date">2026</span></p>
-      <p class="dated"><span><span class="award-name">2nd Place &amp; Most Popular Award</span>, <a class="award-event" href="https://www.youtube.com/watch?v=cE1NRp5JCL8">NTHU IoSRC Project Competition</a></span> <span class="date">2024</span></p>
-      <p class="dated"><span><span class="award-name">Academic Excellence Award</span>, NCKU</span> <span class="date">Fall 2022, Spring 2023</span></p>
+      <h2>Awards</h2>
+      <div class="entry">
+        <div class="dated">
+          <h3 class="title"><a href="https://taione.org/fellowship/about">TAIONE Fellowship</a></h3>
+          <span class="date">2026</span>
+        </div>
+        <p>Apache Airflow Track</p>
+      </div>
+      <div class="entry">
+        <div class="dated">
+          <h3 class="title"><a href="https://www.youtube.com/watch?v=cE1NRp5JCL8">NTHU IoSRC Project Competition</a></h3>
+          <span class="date">2024</span>
+        </div>
+        <p>2nd Place &amp; Most Popular Award</p>
+      </div>
+      <div class="entry">
+        <div class="dated">
+          <h3 class="title">Academic Excellence Award</h3>
+          <span class="date">Fall 2022, Spring 2023</span>
+        </div>
+        <p>National Cheng Kung University</p>
+      </div>
     </section>
   </main>
 
@@ -393,6 +416,140 @@
       syncButton();
       try { localStorage.setItem("andrushika-theme", root.dataset.theme); } catch {}
     });
+
+    // Only the decorative layer needs a frame loop.
+    function sakura(canvas) {
+      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+      const layers = [
+        { depth: 0.58, alpha: 0.29, blur: 3 },
+        { depth: 0.94, alpha: 0.48, blur: 0 },
+        { depth: 1.28, alpha: 0.45, blur: 1.8 }
+      ];
+      const turn = Math.PI * 2;
+      const random = (min, max) => min + Math.random() * (max - min);
+      const petals = [];
+      let ctx, width, height, night, frame, lastTime;
+      let time = 0;
+
+      // Cache a translucent, notched petal for each focal plane and palette.
+      function texture(blur) {
+        const tile = document.createElement("canvas");
+        tile.width = tile.height = 96;
+        const brush = tile.getContext("2d");
+        const shape = new Path2D("M48 85 C77 69 81 30 62 11 Q59 9 56 12 L48 23 L40 12 Q37 9 34 11 C12 28 20 69 48 85 Z");
+        const fill = brush.createRadialGradient(46, 73, 2, 49, 56, 54);
+        fill.addColorStop(0, night ? "#eb859e" : "#ce5974");
+        fill.addColorStop(0.58, night ? "#f2b1c2ce" : "#ed97adb8");
+        fill.addColorStop(1, night ? "#fff0f6a6" : "#fff4f7a8");
+        brush.filter = "blur(" + blur + "px)";
+        brush.fillStyle = fill;
+        brush.fill(shape);
+        brush.strokeStyle = "rgba(255, 249, 251, 0.55)";
+        brush.lineWidth = 2;
+        brush.stroke(shape);
+        brush.lineWidth = 1;
+        brush.stroke(new Path2D("M48 80 Q44 57 35 34 M48 80 Q48 52 61 31"));
+        return tile;
+      }
+
+      function resize() {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const ratio = Math.min(devicePixelRatio, 2);
+        canvas.width = Math.round(w * ratio);
+        canvas.height = Math.round(h * ratio);
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+        // Keep the same petals in view when mobile browser chrome changes height.
+        for (const p of petals) {
+          p.x *= w / width;
+          p.y *= h / height;
+        }
+        width = w;
+        height = h;
+        const count = w < 640 ? 9 : 18;
+        if (petals.length > count) petals.length = count;
+        while (petals.length < count) {
+          const layer = layers[petals.length % layers.length];
+          petals.push({
+            layer, x: random(0, w), y: random(0, h),
+            size: random(15, 23) * layer.depth,
+            fall: random(20, 37), drift: random(-31, -15),
+            pitch: random(0, turn), yaw: random(0, turn), roll: random(0, turn),
+            spinX: random(-0.9, 0.9), spinY: random(-0.75, 0.75), spinZ: random(-0.5, 0.5),
+            phase: random(0, turn), vx: 0, vy: 0
+          });
+        }
+      }
+
+      function breeze(event) {
+        if (event.pointerType !== "mouse") return;
+        for (const p of petals) {
+          const distance = Math.hypot(p.x - event.clientX, p.y - event.clientY);
+          if (distance >= 130) continue;
+          const force = (1 - distance / 130) ** 2 * p.layer.depth;
+          p.vx = Math.max(-95, Math.min(95, p.vx + event.movementX * force));
+          p.vy = Math.max(-65, Math.min(65, p.vy + event.movementY * force));
+        }
+      }
+
+      function draw(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        time += dt;
+        if (night !== isDark()) {
+          night = isDark();
+          for (const layer of layers) layer.tile = texture(layer.blur);
+        }
+        ctx.clearRect(0, 0, width, height);
+        const gust = 13 * Math.sin(time * 0.55) + 5 * Math.sin(time * 1.25);
+        const drag = Math.exp(-3.2 * dt);
+        for (const p of petals) {
+          const { depth, alpha, tile } = p.layer;
+          const sway = Math.sin(time * 1.35 + p.phase);
+          p.x += ((p.drift + gust + 11 * sway) * depth + p.vx) * dt;
+          p.y += ((p.fall + 4 * Math.cos(time + p.phase)) * depth + p.vy) * dt;
+          p.vx *= drag;
+          p.vy *= drag;
+          if (p.y > height + 16) { p.y = -16; p.x = random(0, width); }
+          if (p.x < -16) p.x = width + 16;
+          if (p.x > width + 16) p.x = -16;
+
+          // Orthographic projection of the first two columns of Rz * Ry * Rx.
+          p.pitch += (p.spinX + 0.24 * sway) * dt;
+          p.yaw += (p.spinY + p.vx * 0.02) * dt;
+          p.roll += (p.spinZ + 0.16 * sway) * dt;
+          const cx = Math.cos(p.pitch), sx = Math.sin(p.pitch);
+          const cy = Math.cos(p.yaw), sy = Math.sin(p.yaw);
+          const cz = Math.cos(p.roll), sz = Math.sin(p.roll);
+          ctx.save();
+          ctx.transform(cz * cy, sz * cy, cz * sy * sx - sz * cx, sz * sy * sx + cz * cx, p.x, p.y);
+          // Soften the silhouette as the petal turns edge-on.
+          const facing = Math.abs(cx * cy);
+          ctx.globalAlpha = alpha * (night ? 0.78 : 1) * (0.76 + 0.24 * facing) * Math.min(1, 8 * facing);
+          ctx.drawImage(tile, -p.size / 2, -p.size / 2, p.size, p.size);
+          ctx.restore();
+        }
+        frame = requestAnimationFrame(draw);
+      }
+
+      function syncMotion() {
+        cancelAnimationFrame(frame);
+        window.removeEventListener("resize", resize);
+        window.removeEventListener("pointermove", breeze);
+        if (document.hidden || !motion.matches) return;
+        ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        resize();
+        window.addEventListener("resize", resize);
+        window.addEventListener("pointermove", breeze, { passive: true });
+        lastTime = performance.now();
+        frame = requestAnimationFrame(draw);
+      }
+      motion.addEventListener("change", syncMotion);
+      document.addEventListener("visibilitychange", syncMotion);
+      syncMotion();
+    }
+    sakura(document.getElementById("sakura-bg"));
   </script>
 </body>
 </html>
