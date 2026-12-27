@@ -236,7 +236,7 @@
     @media (prefers-reduced-motion: no-preference) {
       a, .tools button, .date { transition: color 220ms ease, border-bottom-color 220ms ease; }
     }
-    @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
       @keyframes reveal { from { transform: translateY(105%); } to { transform: translateY(0); } }
       @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
       @keyframes lift {
@@ -247,14 +247,22 @@
       .line-inner { animation: reveal 620ms var(--ease) backwards; }
       .line-mask + .line-mask .line-inner { animation-delay: 85ms; }
       .contact, .identity img { animation: lift 500ms var(--ease) 140ms backwards; }
-      section { --delay: 190ms; animation: lift 500ms var(--ease) var(--delay) backwards; }
+      .is-intro { --delay: 190ms; animation: lift 500ms var(--ease) var(--delay) backwards; }
       section:nth-child(2) { --delay: 235ms; }
       section:nth-child(3) { --delay: 280ms; }
       section:nth-child(4) { --delay: 325ms; }
       section:nth-child(5) { --delay: 370ms; }
       section:nth-child(6) { --delay: 415ms; }
       section:nth-child(7) { --delay: 460ms; }
-      h2::after { animation: draw 680ms var(--ease) var(--delay) backwards; }
+      .is-intro h2::after { animation: draw 680ms var(--ease) var(--delay) backwards; }
+
+      /* Only sections with a live observer can enter the pending state. */
+      .is-pending { opacity: 0; transform: translateY(14px); }
+      .is-pending h2::after { transform: scaleX(0); }
+      .is-visible:not(:focus-within) {
+        transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+      }
+      .is-visible:not(:focus-within) h2::after { transition: transform 560ms var(--ease); }
     }
     @media (prefers-reduced-motion: reduce), (scripting: none), print {
       #sakura-bg { display: none; }
@@ -416,9 +424,69 @@
       try { localStorage.setItem("andrushika-theme", root.dataset.theme); } catch {}
     });
 
+    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+
+    function revealSections() {
+      if (!motion.matches || typeof IntersectionObserver !== "function") return;
+
+      const sections = [...document.querySelectorAll("main > section")];
+      const fold = window.innerHeight * 0.92;
+      const pending = new Set(sections.filter(el => el.getBoundingClientRect().top >= fold));
+      const threshold = 0.12;
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          // A very short viewport may never fit 12% of a tall section.
+          if (entry.intersectionRatio >= threshold ||
+              entry.boundingClientRect.height * threshold > window.innerHeight - 36) {
+            show(entry.target);
+          }
+        }
+      }, { threshold, rootMargin: "0px 0px -36px 0px" });
+
+      function show(el) {
+        if (!pending.delete(el)) return;
+        observer.unobserve(el);
+        el.classList.replace("is-pending", "is-visible");
+        if (!pending.size) {
+          window.removeEventListener("scroll", checkBottom);
+          window.removeEventListener("resize", checkBottom);
+          document.removeEventListener("focusin", showFocused);
+          motion.removeEventListener("change", showAll);
+        }
+      }
+
+      function showFocused(event) {
+        show(event.target.closest("main > section"));
+      }
+
+      function showAll() {
+        pending.forEach(show);
+      }
+
+      function checkBottom() {
+        if (window.scrollY + window.innerHeight >= root.scrollHeight - 24) showAll();
+      }
+
+      for (const el of sections) {
+        if (!pending.has(el)) el.classList.add("is-intro");
+      }
+      if (!pending.size) return;
+
+      window.addEventListener("scroll", checkBottom, { passive: true });
+      window.addEventListener("resize", checkBottom);
+      document.addEventListener("focusin", showFocused);
+      motion.addEventListener("change", showAll);
+      for (const el of pending) {
+        observer.observe(el);
+        el.classList.add("is-pending");
+      }
+      checkBottom();
+    }
+    revealSections();
+
     // Only the decorative layer needs a frame loop.
     function sakura(canvas) {
-      const motion = matchMedia("(prefers-reduced-motion: no-preference)");
       const layers = [
         { depth: 0.58, alpha: 0.29, blur: 3 },
         { depth: 0.94, alpha: 0.48, blur: 0 },
