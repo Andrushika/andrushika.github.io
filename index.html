@@ -194,14 +194,13 @@
       text-transform: uppercase;
       letter-spacing: 0.15em;
     }
-    .section-heading::before {
+    .section-heading::after {
       content: "";
       flex: 1;
       height: 1px;
       background: var(--rule);
     }
-    h2 { order: -1; font: inherit; letter-spacing: inherit; }
-    .section-heading span { color: var(--accent); letter-spacing: 0.055em; }
+    h2 { font: inherit; letter-spacing: inherit; }
     h3 {
       font-size: 1.09rem;
       font-weight: 650;
@@ -298,12 +297,12 @@
 
   <main>
     <section>
-      <div class="section-heading"><h2>About</h2><span aria-hidden="true">01</span></div>
+      <div class="section-heading"><h2>About</h2></div>
       <p>Online I go by <strong>Andrushika</strong> (Andrew + Yorushika; yes, it's corny). Mostly hanging out in <a href="https://github.com/apache/airflow">Apache Airflow</a> and <a href="https://github.com/kubernetes-sigs/kueue">Kubernetes Kueue</a> these days.</p>
     </section>
 
     <section>
-      <div class="section-heading"><h2>Education</h2><span aria-hidden="true">02</span></div>
+      <div class="section-heading"><h2>Education</h2></div>
       <div class="entry">
         <div class="dated">
           <h3>National Cheng Kung University (NCKU)</h3>
@@ -321,12 +320,12 @@
     </section>
 
     <section>
-      <div class="section-heading"><h2>Publications</h2><span aria-hidden="true">03</span></div>
+      <div class="section-heading"><h2>Publications</h2></div>
       <p><strong>Yu-Cheng Chang</strong> et al., “<a href="https://openreview.net/forum?id=fTSUnT3rGG">Digital Twin-Based Camera Configuration Analysis and Real-World Clinical Deployment of Markerless Multi-Camera Gait Analysis.</a>” Accepted, IEEE BHI, 2026.</p>
     </section>
 
     <section>
-      <div class="section-heading"><h2>Open Source</h2><span aria-hidden="true">04</span></div>
+      <div class="section-heading"><h2>Open Source</h2></div>
       <div class="entry">
         <h3>Apache Airflow</h3>
         <p><a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AAndrushika+is%3Amerged">110+ merged PRs</a> and <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AAndrushika+-author%3AAndrushika">100+ PR reviews</a>, top 1% contributor on <a href="https://insights.linuxfoundation.org/project/apache-airflow/contributors">LFX Insights</a>.</p>
@@ -342,7 +341,7 @@
     </section>
 
     <section>
-      <div class="section-heading"><h2>Experience</h2><span aria-hidden="true">05</span></div>
+      <div class="section-heading"><h2>Experience</h2></div>
       <div class="entry">
         <div class="dated">
           <h3>National Cheng Kung University Hospital</h3>
@@ -369,13 +368,13 @@
     </section>
 
     <section class="projects">
-      <div class="section-heading"><h2>Projects</h2><span aria-hidden="true">06</span></div>
+      <div class="section-heading"><h2>Projects</h2></div>
       <p><a href="https://github.com/Andrushika/light-container">light-container</a>: Rootless Linux container runtime in C (namespaces, overlay rootfs, <span class="nowrap">cgroups v2</span>, seccomp).</p>
       <p><a href="https://bits.andrushika.com">Bits</a>: A collection of small web tools and browser extensions.</p>
     </section>
 
     <section class="awards">
-      <div class="section-heading"><h2>Awards</h2><span aria-hidden="true">07</span></div>
+      <div class="section-heading"><h2>Awards</h2></div>
       <p class="dated"><span><a href="https://taione.org/fellowship/about">TAIONE Fellowship</a>, Apache Airflow Track</span> <span class="date">2026</span></p>
       <p class="dated"><span>2nd Place &amp; Most Popular Award, <a href="https://www.youtube.com/watch?v=cE1NRp5JCL8">NTHU IoSRC Project Competition</a></span> <span class="date">2024</span></p>
       <p class="dated">Academic Excellence Award, NCKU <span class="date">Fall 2022, Spring 2023</span></p>
