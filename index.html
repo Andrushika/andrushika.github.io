@@ -237,32 +237,41 @@
       a, .tools button, .date { transition: color 220ms ease, border-bottom-color 220ms ease; }
     }
     @media screen and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-      @keyframes reveal { from { transform: translateY(105%); } to { transform: translateY(0); } }
-      @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-      @keyframes lift {
-        from { transform: translateY(8px); opacity: 0.76; }
-        to { transform: translateY(0); opacity: 1; }
-      }
       :root { --ease: cubic-bezier(0.16, 1, 0.3, 1); }
-      .line-inner { animation: reveal 620ms var(--ease) backwards; }
-      .line-mask + .line-mask .line-inner { animation-delay: 85ms; }
-      .contact, .identity img { animation: lift 500ms var(--ease) 140ms backwards; }
-      .is-intro { --delay: 190ms; animation: lift 500ms var(--ease) var(--delay) backwards; }
-      section:nth-child(2) { --delay: 235ms; }
-      section:nth-child(3) { --delay: 280ms; }
-      section:nth-child(4) { --delay: 325ms; }
-      section:nth-child(5) { --delay: 370ms; }
-      section:nth-child(6) { --delay: 415ms; }
-      section:nth-child(7) { --delay: 460ms; }
-      .is-intro h2::after { animation: draw 680ms var(--ease) var(--delay) backwards; }
-
-      /* Only sections with a live observer can enter the pending state. */
-      .is-pending { opacity: 0; transform: translateY(14px); }
-      .is-pending h2::after { transform: scaleX(0); }
-      .is-visible:not(:focus-within) {
-        transition: opacity 560ms var(--ease), transform 560ms var(--ease);
+      @keyframes reveal {
+        from { transform: translateY(105%); filter: var(--name-blur, none); }
       }
-      .is-visible:not(:focus-within) h2::after { transition: transform 560ms var(--ease); }
+      @keyframes portrait {
+        from { opacity: 0; transform: scale(0.94); filter: var(--portrait-blur, none); }
+      }
+      @keyframes lift {
+        from { opacity: 0; transform: translateY(8px); }
+      }
+      @keyframes draw {
+        from { transform: scaleX(0); }
+      }
+      @keyframes focus-in {
+        from { opacity: 0; transform: translateY(22px); filter: var(--entry-blur, none); }
+      }
+      .line-inner { animation: reveal 950ms var(--ease) backwards; }
+      .line-mask + .line-mask .line-inner { animation-delay: 130ms; }
+      .identity img { animation: portrait 750ms var(--ease) 210ms backwards; }
+      .contact { animation: lift 700ms var(--ease) 330ms backwards; }
+
+      /* Keep the observed box in its final position until the animation starts. */
+      .pending { opacity: 0; }
+      h2.entering::after { animation: draw 650ms var(--ease) var(--delay) backwards; }
+      h2.entering::before, h2.entering > span {
+        animation: lift 600ms var(--ease) calc(var(--delay) + 160ms) backwards;
+      }
+      :is(.entry, p).entering { animation: focus-in 800ms var(--ease) var(--delay) backwards; }
+    }
+    @media (min-width: 768px) {
+      :root {
+        --name-blur: blur(8px);
+        --portrait-blur: blur(4px);
+        --entry-blur: blur(6px);
+      }
     }
     @media (prefers-reduced-motion: reduce), (scripting: none), print {
       #sakura-bg { display: none; }
@@ -302,12 +311,12 @@
 
   <main>
     <section>
-      <h2>About</h2>
+      <h2><span>About</span></h2>
       <p>Online I go by <strong>Andrushika</strong> (Andrew + Yorushika; yes, it's corny). Mostly hanging out in <a href="https://github.com/apache/airflow">Apache Airflow</a> and <a href="https://github.com/kubernetes-sigs/kueue">Kubernetes Kueue</a> these days.</p>
     </section>
 
     <section>
-      <h2>Education</h2>
+      <h2><span>Education</span></h2>
       <div class="entry">
         <div class="dated">
           <h3 class="title">National Cheng Kung University (NCKU)</h3>
@@ -325,12 +334,12 @@
     </section>
 
     <section>
-      <h2>Publications</h2>
+      <h2><span>Publications</span></h2>
       <p><strong>Yu-Cheng Chang</strong> et al., “<a href="https://openreview.net/forum?id=fTSUnT3rGG">Digital Twin-Based Camera Configuration Analysis and Real-World Clinical Deployment of Markerless Multi-Camera Gait Analysis.</a>” Accepted, IEEE BHI, 2026.</p>
     </section>
 
     <section>
-      <h2>Open Source</h2>
+      <h2><span>Open Source</span></h2>
       <div class="entry">
         <h3 class="title">Apache Airflow</h3>
         <p><a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3AAndrushika+is%3Amerged">110+ merged PRs</a> and <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+reviewed-by%3AAndrushika+-author%3AAndrushika">100+ PR reviews</a>, top 1% contributor on <a href="https://insights.linuxfoundation.org/project/apache-airflow/contributors">LFX Insights</a>.</p>
@@ -346,7 +355,7 @@
     </section>
 
     <section>
-      <h2>Experience</h2>
+      <h2><span>Experience</span></h2>
       <div class="entry">
         <div class="dated">
           <h3 class="title">National Cheng Kung University Hospital</h3>
@@ -373,7 +382,7 @@
     </section>
 
     <section class="projects">
-      <h2>Projects</h2>
+      <h2><span>Projects</span></h2>
       <div class="entry">
         <h3 class="title"><a href="https://github.com/Andrushika/light-container">light-container</a></h3>
         <p>Rootless Linux container runtime in C (namespaces, overlay rootfs, <span class="nowrap">cgroups v2</span>, seccomp).</p>
@@ -385,7 +394,7 @@
     </section>
 
     <section class="awards">
-      <h2>Awards</h2>
+      <h2><span>Awards</span></h2>
       <div class="entry">
         <div class="dated">
           <h3 class="title"><a href="https://taione.org/fellowship/about">TAIONE Fellowship</a></h3>
@@ -426,64 +435,91 @@
 
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
 
-    function revealSections() {
+    function revealContent() {
       if (!motion.matches || typeof IntersectionObserver !== "function") return;
 
-      const sections = [...document.querySelectorAll("main > section")];
-      const fold = window.innerHeight * 0.92;
-      const pending = new Set(sections.filter(el => el.getBoundingClientRect().top >= fold));
-      const threshold = 0.12;
-      const observer = new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          // A very short viewport may never fit 12% of a tall section.
-          if (entry.intersectionRatio >= threshold ||
-              entry.boundingClientRect.height * threshold > window.innerHeight - 36) {
-            show(entry.target);
-          }
-        }
-      }, { threshold, rootMargin: "0px 0px -36px 0px" });
+      const desktop = matchMedia("(min-width: 768px)");
+      const selector = "main > section > :is(h2, .entry, p)";
+      const items = [...document.querySelectorAll(selector)];
+      const fold = window.innerHeight * 0.88;
+      const pending = new Set(items.filter(el => el.getBoundingClientRect().top > fold));
+      let observer;
 
-      function show(el) {
-        if (!pending.delete(el)) return;
-        observer.unobserve(el);
-        el.classList.replace("is-pending", "is-visible");
-        if (!pending.size) {
-          window.removeEventListener("scroll", checkBottom);
-          window.removeEventListener("resize", checkBottom);
-          document.removeEventListener("focusin", showFocused);
-          motion.removeEventListener("change", showAll);
+      function play(el, delay) {
+        if (pending.delete(el)) {
+          observer.unobserve(el);
+          el.classList.remove("pending");
+          if (!pending.size) stopWatching();
+        }
+        el.style.setProperty("--delay", delay + "ms");
+        el.classList.add("entering");
+      }
+
+      // Stagger only siblings that arrive together. A lone entry starts immediately.
+      function playBatch(batch, start = 0) {
+        const delays = new Map();
+        for (const el of batch) {
+          const section = el.parentElement;
+          const delay = delays.get(section) ?? (start ? start + delays.size * 110 : 0);
+          play(el, delay);
+          delays.set(section, delay + (el.matches("h2") ? 220 : 85));
+        }
+      }
+
+      function watch() {
+        observer?.disconnect();
+        observer = new IntersectionObserver(entries => {
+          const batch = entries
+            .filter(entry => entry.isIntersecting && pending.has(entry.target))
+            .map(entry => entry.target);
+          playBatch(batch);
+        }, { rootMargin: desktop.matches ? "0px 0px -95px 0px" : "0px 0px -60px 0px" });
+        for (const el of pending) {
+          observer.observe(el);
+          el.classList.add("pending");
+        }
+      }
+
+      function checkBottom() {
+        if (window.scrollY + window.innerHeight >= root.scrollHeight - 20) {
+          [...pending].forEach((el, index) => play(el, index * 60));
         }
       }
 
       function showFocused(event) {
-        show(event.target.closest("main > section"));
+        const item = event.target.closest(selector);
+        if (!item) return;
+        for (const el of [item.parentElement.querySelector("h2"), item]) {
+          if (pending.has(el)) play(el, 0);
+          el.classList.remove("entering");
+        }
       }
 
-      function showAll() {
-        pending.forEach(show);
+      function stopWatching() {
+        observer.disconnect();
+        window.removeEventListener("scroll", checkBottom);
+        window.removeEventListener("resize", checkBottom);
+        desktop.removeEventListener("change", watch);
       }
 
-      function checkBottom() {
-        if (window.scrollY + window.innerHeight >= root.scrollHeight - 24) showAll();
-      }
+      // Never replay an entrance after keyboard navigation or a motion preference change.
+      document.addEventListener("focusin", showFocused);
+      motion.addEventListener("change", () => {
+        if (observer) stopWatching();
+        pending.clear();
+        for (const el of items) el.classList.remove("pending", "entering");
+        document.removeEventListener("focusin", showFocused);
+      }, { once: true });
 
-      for (const el of sections) {
-        if (!pending.has(el)) el.classList.add("is-intro");
-      }
+      playBatch(items.filter(el => !pending.has(el)), 390);
       if (!pending.size) return;
-
+      watch();
+      desktop.addEventListener("change", watch);
       window.addEventListener("scroll", checkBottom, { passive: true });
       window.addEventListener("resize", checkBottom);
-      document.addEventListener("focusin", showFocused);
-      motion.addEventListener("change", showAll);
-      for (const el of pending) {
-        observer.observe(el);
-        el.classList.add("is-pending");
-      }
       checkBottom();
     }
-    revealSections();
+    revealContent();
 
     // Only the decorative layer needs a frame loop.
     function sakura(canvas) {
