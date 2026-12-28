@@ -443,10 +443,12 @@
       if (!motion.matches || typeof IntersectionObserver !== "function") return;
 
       const desktop = matchMedia("(min-width: 768px)");
+      const bottomInset = () => (desktop.matches ? 95 : 60);
       const selector = "main > section > :is(h2, .entry, p)";
       const items = [...document.querySelectorAll(selector)];
-      const fold = window.innerHeight * 0.88;
+      const fold = window.innerHeight - bottomInset();
       const pending = new Set(items.filter(el => el.getBoundingClientRect().top > fold));
+      const scheduledStarts = [];
       let observer;
 
       function play(el, delay) {
@@ -459,14 +461,27 @@
         el.classList.add("entering");
       }
 
-      // Stagger only siblings that arrive together. A lone entry starts immediately.
       function playBatch(batch, start = 0) {
+        if (!batch.length) return;
+        const now = performance.now();
+        const arriving = new Set(batch);
         const delays = new Map();
-        for (const el of batch) {
-          const section = el.parentElement;
-          const delay = delays.get(section) ?? (start ? start + delays.size * 110 : 0);
-          play(el, delay);
-          delays.set(section, delay + (el.matches("h2") ? 220 : 85));
+        let earliest = now;
+
+        // Walk in DOM order so a layout shift can't overtake an earlier batch.
+        for (const [index, el] of items.entries()) {
+          const step = el.matches("h2") ? 220 : 85;
+          if (arriving.has(el)) {
+            const section = el.parentElement;
+            const stagger = delays.get(section) ?? start + delays.size * 110;
+            const delay = Math.max(stagger, earliest - now);
+            scheduledStarts[index] = now + delay;
+            delays.set(section, delay + step);
+            play(el, delay);
+          }
+          if (scheduledStarts[index] !== undefined) {
+            earliest = Math.max(earliest, scheduledStarts[index] + step);
+          }
         }
       }
 
@@ -477,7 +492,7 @@
             .filter(entry => entry.isIntersecting && pending.has(entry.target))
             .map(entry => entry.target);
           playBatch(batch);
-        }, { rootMargin: desktop.matches ? "0px 0px -95px 0px" : "0px 0px -60px 0px" });
+        }, { rootMargin: `0px 0px -${bottomInset()}px 0px` });
         for (const el of pending) {
           observer.observe(el);
           el.classList.add("pending");
@@ -486,7 +501,7 @@
 
       function checkBottom() {
         if (window.scrollY + window.innerHeight >= root.scrollHeight - 20) {
-          [...pending].forEach((el, index) => play(el, index * 60));
+          playBatch([...pending]);
         }
       }
 
