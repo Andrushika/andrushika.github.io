@@ -28,15 +28,38 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Yu-Cheng Chang",
-      "alternateName": ["Andrew Chang", "Andrushika"],
-      "url": "https://andrushika.com",
-      "image": "https://andrushika.com/profile.jpg",
-      "sameAs": [
-        "https://github.com/Andrushika",
-        "https://www.linkedin.com/in/yu-cheng-chang-b7b453134"
-      ]
+      "@type": "ProfilePage",
+      "@id": "https://andrushika.com/#profile",
+      "url": "https://andrushika.com/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://andrushika.com/#person",
+        "name": "Yu-Cheng Chang",
+        "alternateName": ["Andrew Chang", "Andrushika", "Yu-Cheng (Andrew) Chang"],
+        "description": "Yu-Cheng Chang graduated from National Cheng Kung University (NCKU) with a B.S. in Computer Science and Information Engineering. According to LFX Insights, Chang ranked in the top 1% of Apache Airflow contributors from 2026-01-01 through 2026-12-29.",
+        "url": "https://andrushika.com",
+        "image": "https://andrushika.com/profile.jpg",
+        "sameAs": [
+          "https://github.com/Andrushika",
+          "https://www.linkedin.com/in/yu-cheng-chang-b7b453134"
+        ],
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Cheng Kung University"
+        },
+        "knowsAbout": ["Apache Airflow", "Kubernetes", "Linux"],
+        "award": [
+          "TAIONE Fellowship, Apache Airflow Track (2026)",
+          "Chang's pull request to reduce development environment startup time was voted Airflow PR of the Month (Sep 2026)."
+        ]
+      },
+      "mentions": {
+        "@type": "ScholarlyArticle",
+        "@id": "https://openreview.net/forum?id=fTSUnT3rGG",
+        "name": "Digital Twin-Based Camera Configuration Analysis and Real-World Clinical Deployment of Markerless Multi-Camera Gait Analysis",
+        "url": "https://openreview.net/forum?id=fTSUnT3rGG",
+        "author": { "@id": "https://andrushika.com/#person" }
+      }
     }
   </script>
 
